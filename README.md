@@ -1,6 +1,6 @@
 # Storage
 
-Total Recall's unified storage observation and recovery-evidence plugin. Version 0.1.1 is an observation-only release candidate; it does not authorize production cleanup, transfer, deletion or backup changes.
+Present's unified storage observation and recovery-evidence plugin. Version 0.1.1 is an observation-only release candidate; it does not authorize production cleanup, transfer, deletion or backup changes.
 
 Operator volume policy is configuration, not source: `settings.json` in the plugin state directory (or an explicit `TR_STORAGE_SETTINGS` path) carries `volumeProtection` — a map from mount path to protection class such as `music-only` or `backup-protected` — and `pressureTargetVolume`, the external candidate volume. Commands resolve the shared operator state, never a repository-local copy.
 
@@ -27,7 +27,7 @@ Use `total-recall storage --help` to discover the supported commands before insp
 
 ## Development and verification
 
-Use the declared npm lockfile (`npm ci`), Total Recall preflight, Project Manager, SSSS and the configured code-quality gates. Run `npm test` and `total-recall code-quality run --tier full`. Browser acceptance uses the existing Core Playwright dependency and cached Chromium with `node test/browser-home.mjs <core-checkout>`. The test uses the native frame contract, real read-only CLI queries and controlled failure fixtures; it is not authenticated-dashboard acceptance. The optional staged-runtime and CLI arguments allow the Core package verifier to exercise installed code.
+Use the declared npm lockfile (`npm ci`), Present preflight, Project Manager, SSSS and the configured code-quality gates. Run `npm test` and `total-recall code-quality run --tier full`. Browser acceptance uses the existing Core Playwright dependency and cached Chromium with `node test/browser-home.mjs <core-checkout>`. The test uses the native frame contract, real read-only CLI queries and controlled failure fixtures; it is not authenticated-dashboard acceptance. The optional staged-runtime and CLI arguments allow the Core package verifier to exercise installed code.
 
 The runtime package allowlist excludes project documentation, tests, generated agent state and local credentials. Core owns bundle synchronization and clean-install verification. Preserve the canonical checkout and local brain; never copy private state into an artifact. Publish or share only an independently verified, explicitly authorized candidate through Plugin Manager.
 

@@ -11,7 +11,7 @@ Unified mesh and cloud filestore inventory, capacity, backup, restore and safe s
 
 ## Usage
 
-This skill is provided by the `storage` Total Recall capability plugin.
+This skill is provided by the `storage` Present capability plugin.
 
 ### CLI
 ```bash
