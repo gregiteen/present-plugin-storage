@@ -8,7 +8,7 @@ timestamp: "2026-12-30T21:55:00Z"
 intents: [check disk pressure, inspect storage capacity, preview storage placement, check backup health, browse drive metadata]
 surfaces: [page]
 panel: home
-operations: [status, inventory, mounts, drive-browse, shared-drives, drive-scan, backup-health, pressure, source-file-plan, directory-plan, cross-pool-drill, copy-drill, placement-plan, cleanup-plan, restore-drill]
+operations: [status, home-summary, inventory, mounts, drive-browse, shared-drives, drive-scan, backup-health, pressure, source-file-plan, directory-plan, cross-pool-drill, copy-drill, placement-plan, cleanup-plan, restore-drill]
 data: ["pressure:/freeBytes", "pressure:/state", "inventory:/disks"]
 ---
 <section data-design-component="metric" aria-label="Storage capacity and recovery">

@@ -41,4 +41,6 @@ components:
     height: 44px
 ---
 # Storage
+Native Home uses teal identity within shared soft glass controls, gray dark materials, compact capacity meter and a single 48px refresh icon. The selected device projection never presents private paths or account identifiers; all unobserved values remain unknown.
+
 Capacity and recovery are separate evidence surfaces. Use decimal SI byte units, show observation age, distinguish quotas from physical disks, and never add overlapping APFS capacities. Expose read-only operations through the host runner. No automatic cleanup, downloads, backup creation, or transfer from Home. Display unavailable, partial and unverified states explicitly. Restore drill remains a terminal-only isolated fixture action.

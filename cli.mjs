@@ -11,15 +11,28 @@ import { directoryPlan } from './directory-plan.mjs';
 import { observeSourceActivity } from './activity.mjs';
 import { copyDrill } from './copy-drill.mjs';
 import {crossPoolDrill} from './cross-pool-drill.mjs';
+// Strict projection for the selected execution node. Never return paths, provider
+// account metadata, process details, or arbitrary owner output.
+export function homeSummary(sample, now=Date.now()) {
+  const d=sample?.disk, at=Date.parse(sample?.timestamp);
+  const valid=Number.isSafeInteger(d?.total)&&d.total>0&&Number.isSafeInteger(d?.free)&&d.free>=0&&d.free<=d.total&&Number.isFinite(at)&&now-at<=120000&&at-now<=10000;
+  return {schemaVersion:1,coverage:'selected-node-capacity-only',state:valid?'observed':'unavailable',observedAt:valid?new Date(at).toISOString():null,totalBytes:valid?d.total:null,availableBytes:valid?d.free:null,usedBytes:valid?d.total-d.free:null,restoreVerified:false};
+}
 export async function run(argv = []) {
   const args = Array.isArray(argv) ? argv.slice(3) : [];
   const sub = args[0] || 'status';
   if (args.includes('--help') || args.includes('-h') || sub === 'help') {
-    console.log('Usage: total-recall storage <status|inventory|mounts|backup-health|restore-drill|cleanup-plan|drive-browse|shared-drives|drive-scan|pressure|placement-plan|source-file-plan|directory-plan|copy-drill|cross-pool-drill> [--json]');
+    console.log('Usage: total-recall storage <status|home-summary|inventory|mounts|backup-health|restore-drill|cleanup-plan|drive-browse|shared-drives|drive-scan|pressure|placement-plan|source-file-plan|directory-plan|copy-drill|cross-pool-drill> [--json]');
     return;
   }
   if (sub === 'status') {
-    console.log(JSON.stringify({plugin:'storage',implemented:['inventory','mounts','backup-health','restore-drill','cleanup-plan','drive-browse','shared-drives','drive-scan','pressure','placement-plan','source-file-plan','directory-plan','copy-drill','cross-pool-drill'],coverage:'partial',backup:false,cleanup:false,restore:false}));
+    console.log(JSON.stringify({plugin:'storage',implemented:['home-summary','inventory','mounts','backup-health','restore-drill','cleanup-plan','drive-browse','shared-drives','drive-scan','pressure','placement-plan','source-file-plan','directory-plan','copy-drill','cross-pool-drill'],coverage:'partial',backup:false,cleanup:false,restore:false}));
+    return;
+  }
+  if (sub === 'home-summary') {
+    if(args.slice(1).some(a=>a!=='--json')){console.error('Usage: present storage home-summary [--json]');process.exitCode=2;return;}
+    let sample=null;try{sample=await owner(['system-monitor','sample','--no-record','--json']);}catch{}
+    console.log(JSON.stringify(homeSummary(sample)));
     return;
   }
   if (sub === 'inventory') {
