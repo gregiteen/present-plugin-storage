@@ -316,7 +316,7 @@
         "tag": "tr-storage-home",
         "module": "ui/home.js",
         "description": "Storage pressure, inventory, mounts, recovery and read-only Drive browsing",
-        "props": {"host":{"required":true}}
+        "props": {"host":{"type":"object","required":true}}
       }
     ]
   },

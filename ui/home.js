@@ -79,6 +79,8 @@ export class StorageHome extends HTMLElement{
   if(this.isConnected&&value?.run){if(this.isScoped())this.refreshScoped();else this.refresh();}
  }
  get host(){return this._host;}
+ // The manifest requires an object host. Its resolved scope distinguishes native
+ // Present Home from the existing standalone owner frame.
  isScoped(){return !!this.host&&('scope' in this.host);}
  async refreshScoped(){
   if(!this.isScoped()||this.host.scope?.status!=="ready"||this._nativeBusy)return;
