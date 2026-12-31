@@ -12,6 +12,9 @@ const {validateOperation}=await import(pathToFileURL(join(resolve(home),'scoped-
 const manifest=JSON.parse(await readFile(new URL('../plugin.json',import.meta.url),'utf8'));
 const plugin={valid:true,id:'storage',manifest};
 const allowed=manifest.native_home_reads;
+for (const cmd of manifest.cli.subcommands) if(cmd.name!=='home-summary') assert.throws(()=>validateOperation(plugin,cmd.name,[]));
+assert.throws(()=>validateOperation(plugin,'home-summary',['--account','private-fixture']));
+assert.throws(()=>validateOperation(plugin,'home-summary',['/private/fixture']));
 const sources={'/home.js':await readFile(new URL('../ui/home.js',import.meta.url),'utf8'),'/bridge.js':await readFile(join(resolve(home),'ui/scoped-host.js'),'utf8')};
 const browser=await chromium.launch({headless:true});
 try{

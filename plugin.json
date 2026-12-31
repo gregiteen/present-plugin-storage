@@ -48,7 +48,8 @@
         "name": "home-summary",
         "description": "Read only the selected execution node's redacted primary capacity; no provider queries or paths",
         "effect": "read",
-        "output": "json"
+        "output": "json",
+        "args": []
       },
       {
         "name": "inventory",

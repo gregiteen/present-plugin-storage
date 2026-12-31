@@ -9,7 +9,7 @@ test('native Home is registered and manifest binds read-only commands',async()=>
  const manifest=JSON.parse(await readFile(new URL('../plugin.json',import.meta.url),'utf8'));
  assert.equal(registrations.get('tr-storage-home'),StorageHome);
  assert.equal(manifest.ui.home,'home');
- assert.deepEqual(manifest.ui.elements.find(e=>e.id==='home').props.host,{type:'object',required:true});assert.deepEqual(manifest.native_home_reads,['home-summary']);
+ assert.deepEqual(manifest.ui.elements.find(e=>e.id==='home').props.host,{type:'object',required:true});assert.deepEqual(manifest.native_home_reads,['home-summary']);assert.deepEqual(manifest.cli.subcommands.find(c=>c.name==='home-summary').args,[]);
  for(const op of ['pressure','inventory','mounts','backup-health','cleanup-plan','drive-browse','shared-drives','drive-scan','placement-plan']){
   assert.equal(manifest.cli.subcommands.find(c=>c.name===op)?.effect,'read');
  }
