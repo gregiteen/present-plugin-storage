@@ -2,7 +2,7 @@
   "$schema": "https://github.com/gregiteen/total-recall/blob/main/metadata.plugin.schema.json",
   "id": "storage",
   "name": "Storage",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Unified mesh and cloud filestore inventory, capacity, backup, restore and safe storage lifecycle management",
   "license": "MIT",
   "auth": {

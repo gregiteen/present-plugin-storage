@@ -1,6 +1,6 @@
 {
   "name": "tr-plugin-storage",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "packageManager": "npm@12.2.3",
@@ -33,7 +33,7 @@
     "storage-capacity.primitive.json",
     "storage-checkpoint.primitive.json",
     "skills/storage/SKILL.md",
-    "ui/home.js"
+    "ui/"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
